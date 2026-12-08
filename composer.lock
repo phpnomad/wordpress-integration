@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "122eb9e386a457653974cb77c457191a",
+    "content-hash": "cd511b7e2c38b61b52393e050356db74",
     "packages": [
         {
             "name": "phpnomad/asset",
@@ -96,12 +96,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpnomad/cache.git",
-                "reference": "20f5f73d585b9c5611ae8f1a98750ed7dacceb16"
+                "reference": "556154f6461fa5e592b72bcceb54d25a385d9e54"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/cache/zipball/20f5f73d585b9c5611ae8f1a98750ed7dacceb16",
-                "reference": "20f5f73d585b9c5611ae8f1a98750ed7dacceb16",
+                "url": "https://api.github.com/repos/phpnomad/cache/zipball/556154f6461fa5e592b72bcceb54d25a385d9e54",
+                "reference": "556154f6461fa5e592b72bcceb54d25a385d9e54",
                 "shasum": ""
             },
             "require": {

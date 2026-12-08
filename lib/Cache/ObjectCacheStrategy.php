@@ -26,7 +26,8 @@ class ObjectCacheStrategy implements BulkCacheStrategy
     public function getMultiple(array $keys): array
     {
         $hits = [];
-        foreach (wp_cache_get_multiple($keys) as $key => $value) {
+        $values = function_exists('wp_cache_get_multiple') ? wp_cache_get_multiple($keys) : array_fill_keys($keys, false);
+        foreach ($values as $key => $value) {
             // WordPress uses false for both a miss and a cached boolean.
             if ($value === false) {
                 $found = false;
@@ -42,7 +43,14 @@ class ObjectCacheStrategy implements BulkCacheStrategy
 
     public function setMultiple(array $values, ?int $ttl): void
     {
-        wp_cache_set_multiple($values, '', $ttl ?? 0);
+        if (function_exists('wp_cache_set_multiple')) {
+            wp_cache_set_multiple($values, '', $ttl ?? 0);
+            return;
+        }
+
+        foreach ($values as $key => $value) {
+            $this->set($key, $value, $ttl);
+        }
     }
 
     /** @inheritDoc */

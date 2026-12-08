@@ -45,7 +45,7 @@
         "phpnomad/event": "^1.0",
         "phpnomad/email": "^1.0",
         "phpnomad/tasks": "^2.1",
-        "phpnomad/cache": "dev-perf/batch-model-cache#20f5f73d585b9c5611ae8f1a98750ed7dacceb16 as 1.1.0",
+        "phpnomad/cache": "dev-perf/batch-model-cache#556154f6461fa5e592b72bcceb54d25a385d9e54 as 1.1.0",
         "phpnomad/chrono": "^1.0",
         "phpnomad/rest": "^2.0",
         "phpnomad/http": "^1.1",
