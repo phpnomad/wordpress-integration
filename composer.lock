@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a4b0d4cf35976d81c00484ec7206a14a",
+    "content-hash": "cd511b7e2c38b61b52393e050356db74",
     "packages": [
         {
             "name": "phpnomad/asset",
@@ -92,20 +92,21 @@
         },
         {
             "name": "phpnomad/cache",
-            "version": "1.0.2",
+            "version": "dev-perf/batch-model-cache",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpnomad/cache.git",
-                "reference": "5304a5cc0444e7ee3171b9dad43ee2d563e40a09"
+                "reference": "556154f6461fa5e592b72bcceb54d25a385d9e54"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpnomad/cache/zipball/5304a5cc0444e7ee3171b9dad43ee2d563e40a09",
-                "reference": "5304a5cc0444e7ee3171b9dad43ee2d563e40a09",
+                "url": "https://api.github.com/repos/phpnomad/cache/zipball/556154f6461fa5e592b72bcceb54d25a385d9e54",
+                "reference": "556154f6461fa5e592b72bcceb54d25a385d9e54",
                 "shasum": ""
             },
             "require": {
                 "phpnomad/enum-polyfill": "^1.0",
+                "phpnomad/event": "^1.0",
                 "phpnomad/logger": "^1.0",
                 "phpnomad/utils": "^1.0"
             },
@@ -118,7 +119,17 @@
                     "PHPNomad\\Cache\\": "lib/"
                 }
             },
+            "autoload-dev": {
+                "psr-4": {
+                    "PHPNomad\\Cache\\Tests\\": "tests/"
+                }
+            },
             "notification-url": "https://packagist.org/downloads/",
+            "scripts": {
+                "php-cs-fixer": [
+                    "php-cs-fixer fix"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -130,10 +141,8 @@
             ],
             "homepage": "https://github.com/phpnomad/core",
             "support": {
-                "issues": "https://github.com/phpnomad/cache/issues",
-                "source": "https://github.com/phpnomad/cache/tree/1.0.2"
-            },
-            "time": "2025-01-15T11:37:08+00:00"
+                "issues": "https://github.com/phpnomad/cache/issues"
+            }
         },
         {
             "name": "phpnomad/chrono",
@@ -6078,14 +6087,24 @@
             "time": "2025-11-17T20:03:58+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "phpnomad/cache",
+            "version": "dev-perf/batch-model-cache",
+            "alias": "1.1.0",
+            "alias_normalized": "1.1.0.0"
+        }
+    ],
     "minimum-stability": "dev",
-    "stability-flags": {},
+    "stability-flags": {
+        "phpnomad/cache": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
+        "php": ">=8.0",
         "ext-json": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
