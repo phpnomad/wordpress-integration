@@ -3,11 +3,12 @@
 namespace PHPNomad\Integrations\WordPress\Cache;
 
 use PHPNomad\Cache\Enums\Operation;
+use PHPNomad\Cache\Interfaces\DisablesCacheReads;
 use PHPNomad\Cache\Factories\HashedCacheKeyFactory;
 use PHPNomad\Cache\Interfaces\CachePolicy as CoreCachePolicy;
 use PHPNomad\Cache\Interfaces\HasDefaultTtl;
 
-class CachePolicy implements CoreCachePolicy
+class CachePolicy implements CoreCachePolicy, DisablesCacheReads
 {
     protected HashedCacheKeyFactory $cacheKeyFactory;
     protected HasDefaultTtl $defaultTtlProvider;
@@ -24,15 +25,12 @@ class CachePolicy implements CoreCachePolicy
     /** @inheritDoc */
     public function shouldCache(string $operation, array $context = []): bool
     {
-        if (defined('SIREN_CACHE')) {
-            return (bool)SIREN_CACHE;
-        }
+        return !$this->readsDisabled();
+    }
 
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            return false; // Disable caching if WP_DEBUG is true
-        }
-
-        return true;
+    public function readsDisabled(): bool
+    {
+        return defined('SIREN_CACHE') ? !SIREN_CACHE : (defined('WP_DEBUG') && WP_DEBUG);
     }
 
     /** @inheritDoc */
