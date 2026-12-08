@@ -1,6 +1,6 @@
 <?php
 
-namespace PHPNomad\Integrations\WordPress\Cache {
+namespace {
     // WordPress represents both a miss and a stored boolean false as false in multi-get.
     function wp_cache_get_multiple(array $keys): array
     {
