@@ -18,14 +18,45 @@ class TableUpdateStrategy implements CoreTableUpdateStrategy
     protected array $prepare = [];
 
     /**
+     * Add missing columns and modify changed ones, without removing anything.
+     *
+     * The running code can be older than its database, for example after a
+     * plugin is rolled back. A column it doesn't know can still hold data, so
+     * this leaves the column alone.
+     *
+     * Use {@see syncColumnsAllowingDrops()} to remove columns on purpose.
+     *
      * @param Table $table
      * @return void
      * @throws TableUpdateFailedException
      */
     public function syncColumns(Table $table): void
     {
+        $this->runSyncColumns($table, false);
+    }
+
+    /**
+     * Sync columns, and drop every column the definition doesn't declare.
+     *
+     * This destroys the data in those columns. Call it only when the definition
+     * is known to be complete for this database.
+     *
+     * @param Table $table
+     * @return void
+     * @throws TableUpdateFailedException
+     */
+    public function syncColumnsAllowingDrops(Table $table): void
+    {
+        $this->runSyncColumns($table, true);
+    }
+
+    /**
+     * @throws TableUpdateFailedException
+     */
+    private function runSyncColumns(Table $table, bool $allowDrops): void
+    {
         try {
-            $query = $this->buildSyncColumnsQuery($table);
+            $query = $this->buildSyncColumnsQuery($table, $allowDrops);
 
             if(!$query){
                 return;
@@ -59,7 +90,7 @@ class TableUpdateStrategy implements CoreTableUpdateStrategy
         global $wpdb;
         $query = 'SELECT COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT, EXTRA
               FROM INFORMATION_SCHEMA.COLUMNS
-              WHERE TABLE_NAME = %s';
+              WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s';
 
         $results = $wpdb->get_results($wpdb->prepare($query, $tableName), ARRAY_A);
         $columns = [];
@@ -94,12 +125,13 @@ class TableUpdateStrategy implements CoreTableUpdateStrategy
     }
 
     /**
-     * Gets the specified update table
+     * Builds the statement that brings the table in line with its definition.
      *
      * @param Table $table
-     * @return string
+     * @param bool $allowDrops Whether to drop columns the definition doesn't declare.
+     * @return string|null Null when there is nothing to change.
      */
-    protected function buildSyncColumnsQuery(Table $table): ?string
+    protected function buildSyncColumnsQuery(Table $table, bool $allowDrops = false): ?string
     {
         global $wpdb;
 
@@ -121,12 +153,13 @@ class TableUpdateStrategy implements CoreTableUpdateStrategy
             }
         }
 
-        $newColumnNames = Arr::pluck($newColumns, 'name');
+        if ($allowDrops) {
+            $newColumnNames = Arr::pluck($newColumns, 'name');
 
-        // Drop columns that no longer exist in the new definition
-        foreach ($currentColumns as $currentColumnName => $currentColumnData) {
-            if (!in_array($currentColumnName, $newColumnNames)) {
-                $queries[] = 'DROP COLUMN ' . $wpdb->prepare('%i', $currentColumnName);
+            foreach (array_keys($currentColumns) as $currentColumnName) {
+                if (!in_array($currentColumnName, $newColumnNames)) {
+                    $queries[] = 'DROP COLUMN ' . $wpdb->prepare('%i', $currentColumnName);
+                }
             }
         }
 

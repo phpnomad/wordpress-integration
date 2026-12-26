@@ -1,6 +1,9 @@
 <?php
 require_once 'vendor/autoload.php';
 
+// WordPress defines this in class-wpdb.php.
+defined('ARRAY_A') || define('ARRAY_A', 'ARRAY_A');
+
 /**
  * WordPress gettext function stubs for testing.
  *
